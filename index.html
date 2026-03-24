@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quitar Fondo y Convertir a SVG</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Quitar Fondo y SVG</h1>
+      <p class="subtitle">Sube una imagen, quita el fondo y conviértela a SVG sin perder calidad</p>
+    </header>
+
+    <section class="drop-zone" id="dropZone">
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="drop-content" id="dropContent">
+        <span class="drop-icon">📷</span>
+        <p>Arrastra una imagen aquí o haz clic para seleccionar</p>
+        <span class="drop-formats">PNG, JPG, WebP</span>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="previews">
+        <div class="preview-box">
+          <h3>Original</h3>
+          <div class="preview-container">
+            <img id="originalPreview" alt="Imagen original">
+          </div>
+        </div>
+        <div class="preview-box">
+          <h3>Resultado</h3>
+          <div class="preview-container preview-checkered" id="resultContainer">
+            <img id="resultPreview" alt="Resultado" hidden>
+            <p class="placeholder" id="resultPlaceholder">El resultado aparecerá aquí</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-container" id="progressContainer" hidden>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText">Cargando modelo...</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="removeBgBtn" disabled>
+          Quitar fondo
+        </button>
+        <button type="button" class="btn btn-secondary" id="toSvgBtn" disabled>
+          Convertir a SVG
+        </button>
+      </div>
+
+      <div class="downloads" id="downloads" hidden>
+        <button type="button" class="btn btn-download" id="downloadPngBtn">
+          Descargar PNG
+        </button>
+        <button type="button" class="btn btn-download" id="downloadSvgBtn">
+          Descargar SVG
+        </button>
+      </div>
+    </section>
+
+    <div class="error-toast" id="errorToast" hidden></div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
